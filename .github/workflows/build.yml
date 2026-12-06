@@ -26,7 +26,7 @@ jobs:
           cd exploit/rust-kplant
           CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER="$CLANG" \
           cargo build --release --target aarch64-linux-android --no-default-features --features k61
-          cp -f target/aarch64-linux-android/release/*kplant* ../../app/app/src/main/jniLibs/arm64-v8a/libk61.so
+          cp -f target/aarch64-linux-android/release/kplant ../../app/app/src/main/jniLibs/arm64-v8a/libk61.so
 
       - name: Build APK
         run: |
