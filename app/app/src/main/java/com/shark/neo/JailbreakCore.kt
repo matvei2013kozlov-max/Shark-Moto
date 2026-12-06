@@ -107,8 +107,8 @@ object JailbreakCore {
     }
 
     fun isGateKernel(kind: String, release: String): Boolean =
-        kind == "CVE66127" ||
-            release == "6.18.21-android17-5-g3977fbeb3462-abogki563184321-4k" ||
+    kind == "CVE61" ||
+    kind == "CVE66127" ||
             (kind == "CVE61258" &&
                 (release.contains("gdd6fd5c98918") || release.contains("g690108013dcc")))
 
