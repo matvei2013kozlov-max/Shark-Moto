@@ -21,14 +21,11 @@ jobs:
 
       - name: Build native libk61.so
         run: |
-          NDK_DIR=$(ls -d "$ANDROID_HOME/ndk"/* 2>/dev/null | tail -n 1)
-          CLANG="$NDK_DIR/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android31-clang"
+          export ANDROID_NDK_HOME=$(ls -d "$ANDROID_HOME/ndk"/* 2>/dev/null | tail -n 1)
+          CLANG="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android31-clang"
           cd exploit/rust-kplant
-          cat build.rs
-          KPLANT_VARIANT=k61 VARIANT=k61 TARGET_VARIANT=k61 \
           CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER="$CLANG" \
-          CC_aarch64_linux_android="$CLANG" \
-          cargo build --release --target aarch64-linux-android --features k61
+          cargo build --release --target aarch64-linux-android --no-default-features --features K61
           cp -f target/aarch64-linux-android/release/*kplant* ../../app/app/src/main/jniLibs/arm64-v8a/libk61.so
 
       - name: Build APK
