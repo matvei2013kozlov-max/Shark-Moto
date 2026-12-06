@@ -25,7 +25,7 @@ jobs:
           CLANG="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android31-clang"
           cd exploit/rust-kplant
           CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER="$CLANG" \
-          cargo build --release --target aarch64-linux-android --no-default-features --features K61
+          cargo build --release --target aarch64-linux-android --no-default-features --features k61
           cp -f target/aarch64-linux-android/release/*kplant* ../../app/app/src/main/jniLibs/arm64-v8a/libk61.so
 
       - name: Build APK
