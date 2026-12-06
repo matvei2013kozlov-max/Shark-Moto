@@ -16,13 +16,18 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
+      - name: Install Rust Android target
+        run: rustup target add aarch64-linux-android
+
       - name: Build native libk61.so
         run: |
-          NDK_BIN=$(find "$ANDROID_NDK_LATEST_HOME" "$ANDROID_HOME/ndk" -name "aarch64-linux-android31-clang" 2>/dev/null | head -n 1)
-          cd exploit
-          cat Makefile
-          make CC="$NDK_BIN" libk61.so || "$NDK_BIN" -O2 -shared -fPIC -Wall -include src/kbuild_offsets.h src/K61_plant.c -Isrc -o ../app/app/src/main/jniLibs/arm64-v8a/libk61.so
-          cp -f libk61.so ../app/app/src/main/jniLibs/arm64-v8a/libk61.so 2>/dev/null || true
+          NDK_DIR=$(ls -d "$ANDROID_HOME/ndk"/* 2>/dev/null | tail -n 1)
+          CLANG="$NDK_DIR/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android31-clang"
+          cd exploit/rust-kplant
+          CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER="$CLANG" \
+          CC_aarch64_linux_android="$CLANG" \
+          cargo build --release --target aarch64-linux-android --features k61
+          cp target/aarch64-linux-android/release/libkplant.so ../../app/app/src/main/jniLibs/arm64-v8a/libk61.so
 
       - name: Build APK
         run: |
